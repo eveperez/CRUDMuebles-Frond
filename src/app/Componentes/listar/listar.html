@@ -1,0 +1,101 @@
+<p>listar works!</p>
+
+<div class="container py-5">
+  <div class="card shadow-lg border-0 rounded-3">
+
+    <div class="card-header text-center bg-light py-4">
+      <h2 class="fw-bold text-secondary m-0"> LISTA DE MUEBLES </h2>
+
+      <div class="d-flex justify-content-center my-4">
+        <div class="input-group input-group-lg w-50 shadow-sm">
+          <span class="input-group-text bg-info text-white">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" class="form-control" placeholder="Ingresa el tipo de mueble..." [(ngModel)]="mueble.tipo"
+            (ngModelChange)="buscarPorTipo($event)" aria-label="Busqueda por tipo">
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-center my-4">
+        <div class="input-group input-group-lg w-50 shadow-sm">
+          <span class="input-group-text bg-warning text-white">
+            <i class="bi bi-tags"></i>
+          </span>
+          <input type="text" class="form-control" placeholder="Ingresa el area: " [(ngModel)]="mueble.area"
+            (ngModelChange)="buscarPorArea($event)" aria-label="Buscar por area">
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        @if (muebleEncontrado.id != 0) {
+        <div class="d-flex justify-content-center my-4">
+          <div class="w-75 shadow-lg rounded overflow-hidden">
+            <table class="table table-striped table-hover align-middle mb-0">
+              <thead class="table-warning">
+                <tr class="text-center">
+                  <th> ID </th>
+                  <th> TIPO </th>
+                  <th> AREA </th>
+                  <th> PRECIO </th>
+                </tr>
+              </thead>
+              <tbody class="text-center">
+                <tr>
+                  <td> {{muebleEncontrado.id}} </td>
+                  <td> {{muebleEncontrado.tipo}} </td>
+                  <td> {{muebleEncontrado.area}} </td>
+                  <td> {{muebleEncontrado.precio | currency: 'MXN':'symbol':'1.2-2'}} </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        }
+        <table class="table table-striped table-hover align-middle">
+          <thead class="table-info">
+            <tr class="text-center">
+              <th> ID </th>
+              <th> TIPO </th>
+              <th> MARCA </th>
+              <th> AREA </th>
+              <th> PRECIO </th>
+              <th> STOCK </th>
+              <th> ACCIONES </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (mueble of muebles; track mueble.id) {
+            <tr class="text-center">
+              <td> {{mueble.id}} </td>
+              <td class="fw-semibold"> {{mueble.tipo}} </td>
+              <td> {{mueble.marca}} </td>
+              <td> {{mueble.area}} </td>
+              <td> {{mueble.precio | currency: 'MXN':'symbol':'1.2-2'}} </td>
+              <td> {{mueble.stock}} </td>
+              <td>
+                <div class="d-flex justify-content-center gap-2">
+                  <button class="btn btn-sm btn-outline-warning shadow-sm" (click)="editar(mueble)">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger shadow-sm" (click)="eliminar(mueble)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td class="text-center text-muted py-4" colspan="7">
+                No existen muebles registrados.
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

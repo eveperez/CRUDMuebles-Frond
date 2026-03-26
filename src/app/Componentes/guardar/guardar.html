@@ -1,0 +1,66 @@
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-light text-center py-4">
+            <h2 class="fw-bold text-secondary m-0">REGISTRO DE MUEBLES</h2>
+
+
+        <div class="card-body p-4">
+            <form>
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold"> ID: </label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                    name="id" [(ngModel)]="mueble.id" placeholder="Ingresa el id del mueble">     
+
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="tipo" class="form-label fw-semibold"> TIPO: </label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="tipo" [(ngModel)]="mueble.tipo" placeholder="Ingresa el tipo de mueble">   
+                </div>
+
+                
+                <div class="mb-3">
+                    <label for="marca" class="form-label fw-semibold"> MARCA: </label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="marca" [(ngModel)]="mueble.marca" placeholder="Ingresa la marca del mueble">     
+                </div>
+
+                
+                <div class="mb-3">
+                    <label for="area" class="form-label fw-semibold"> AREA: </label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="area" [(ngModel)]="mueble.area" placeholder="Ingresa el área del mueble">     
+                </div>
+
+                
+                <div class="mb-3">
+                    <label for="precio" class="form-label fw-semibold"> PRECIO: </label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="precio" [(ngModel)]="mueble.precio" placeholder="Ingresa el precio del mueble">   
+                </div>
+
+                
+                <div class="mb-3">
+                    <label for="stock" class="form-label fw-semibold"> STOCK: </label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="stock" [(ngModel)]="mueble.stock" placeholder="Ingresa el stock del mueble">     
+                </div>
+
+                    <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-lg btn-outline-success shadow-sm px-4" (click)
+                    ="guardar()">    
+                        <i class="bi bi-check-circle me-2"></i> GUARDAR
+                    </button><button class="btn btn-lg btn-outline-secondary shadow-sm px-4" (click)
+                    ="cancelar()">    
+                        <i class="bi bi-x-circle me-2"></i> CANCELAR
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
